@@ -1,7 +1,7 @@
-from repository_mysql import RepoUsuariosMySQL
+from repository_mysql import RepoUsuariosMySQL,RepoRolesMySQL
 from services import AuthService
 
-auth = AuthService(RepoUsuariosMySQL())
+auth = AuthService(RepoUsuariosMySQL(),RepoRolesMySQL())
 
 username = input("Usuario: ")
 password = input("Contraseña: ")
