@@ -11,6 +11,7 @@ from repository_mysql import RepoUsuariosMySQL
 from repository_mysql import RepoProductosMySQL
 from repository_mysql import RepoFacturasMySQL
 from repository_mysql import RepoReportesMySQL
+from repository_mysql import RepoRolesMySQL
 
 from services import *
 
@@ -28,8 +29,9 @@ class App:
         self.RepoUsuarios = RepoUsuariosMySQL()
         self.RepoFacturas = RepoFacturasMySQL()
         self.RepoReportes = RepoReportesMySQL()
+        self.RepoRoles = RepoRolesMySQL()
 
-        self.AuthService=AuthService(self.RepoUsuarios) #Instancia clase authservice para manejo de usuario y demás a usar
+        self.AuthService=AuthService(self.RepoUsuarios,self.RepoRoles) #Instancia clase authservice para manejo de usuario y demás a usar
         self.VentasService=VentasService(self.RepoProductos,self.RepoFacturas)
         self.ABMService=ABMservice(self.RepoProductos)
         self.ReporteService=ReporteService(self.RepoReportes)

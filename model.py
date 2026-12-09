@@ -276,23 +276,10 @@ class Factura:
 
 @dataclass
 class Rol:
-    nombre: str    #Cajero,Supervisor y Gerente son los nombres de rol
-    venta: bool = field(init=False)
-    abm: bool = field(init=False)
-    kpis: bool = field(init=False)
-
-    def __post_init__(self):
-
-        permisos = {
-            "Cajero": (True, False, False),
-            "Supervisor": (True, True, False),
-            "Gerente": (True, True, True)
-        }
-
-        self.venta, self.abm, self.kpis = permisos.get(      # Obtiene los permisos asociados al rol y asigna cada uno a su atributo.
-            self.nombre,
-            (False, False, False)                            # Si el rol no existe en el diccionario, todos los permisos se establecen en False
-        )
+    nombre: str
+    venta: bool
+    abm: bool
+    kpis: bool
 
     def puede(self):
         return [self.venta, self.abm, self.kpis]

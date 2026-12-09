@@ -5,8 +5,9 @@ import math
 from exceptions import *
 
 class AuthService:
-    def __init__(self, repo_usuarios):
+    def __init__(self, repo_usuarios,repo_roles):
         self.repo = repo_usuarios
+        self.repo_roles=repo_roles
         self.usuario_actual = None #Guarda el usuario actual del sistrema
 
     def crear_usuario(self, username: str, password: str, rol: str):
@@ -30,7 +31,7 @@ class AuthService:
 #############
     
     def puede(self):
-        rol=Rol(self.usuario_actual.rol) 
+        rol=self.repo_roles.get(self.usuario_actual.rol)
         return rol.puede()  #usa el metodo puede(el que está definido en el modelo) del objeto para devolver las acciones que puede hacer
     
 ###################################################################################################################3333

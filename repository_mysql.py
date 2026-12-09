@@ -1,6 +1,6 @@
 import mysql.connector
 from db import get_connection
-from model import Usuario, Producto
+from model import Usuario, Producto,Rol
 
 from exceptions import StockInsuficienteError
 
@@ -194,4 +194,26 @@ class RepoReportesMySQL:
             (dias,)
         )
         return {codigo: int(cant) for codigo, cant in rows}
-           
+
+class RepoRolesMySQL:
+
+    def get(self, nombre):
+        conn = get_connection()
+        try:
+            cur = conn.cursor(dictionary=True)
+            cur.execute(
+                "SELECT nombre, venta, abm, kpis FROM roles WHERE nombre = %s",
+                (nombre,)
+            )
+            row = cur.fetchone()
+        finally:
+            conn.close()
+
+        if row is None:
+            return None
+        return Rol(
+            nombre=row["nombre"],
+            venta=bool(row["venta"]),
+            abm=bool(row["abm"]),
+            kpis=bool(row["kpis"])
+        )
